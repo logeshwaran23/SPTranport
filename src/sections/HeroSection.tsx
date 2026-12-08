@@ -1,85 +1,173 @@
-import React from 'react';
-import { PhoneCall, MessageCircle, Truck, UserCheck, Sprout, MapPin } from 'lucide-react';
-import { Container } from '../components/common/Container';
+import React, { Suspense, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Phone, ShieldCheck, Sprout } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../data/business';
+import { CORRIDOR_ROUTES, type CorridorRoute } from '../data/transportData';
+import { LogisticsGlobe } from '../components/three/LogisticsGlobe';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenBooking: (presetVehicle?: string, presetDrop?: string) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking }) => {
+  const [selectedRoute, setSelectedRoute] = useState<CorridorRoute | null>(
+    CORRIDOR_ROUTES[0]
+  );
+
   return (
-    <section id="home" className="relative bg-slate-950 text-white overflow-hidden py-20 sm:py-28 lg:py-36">
-      
-      {/* Static Background Image Layer */}
+    <section
+      id="top"
+      className="relative pt-28 pb-16 sm:pt-34 sm:pb-24 overflow-hidden bg-grid-pattern"
+    >
+      {/* Ambient radial spotlights */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none"
-        style={{ backgroundImage: `url(${BUSINESS_CONFIG.heroBgImage})` }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-emerald-500/12 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 -right-32 w-[480px] h-[480px] rounded-full bg-amber-500/10 blur-[130px]"
       />
 
-      {/* Modern Gradient Overlay for Contrast & Clarity */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/50 lg:to-slate-950/40 pointer-events-none" />
-
-      <Container className="relative z-10">
-        <div className="max-w-3xl lg:max-w-4xl space-y-6 text-left">
-          
-          {/* Category Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs font-bold tracking-wide shadow-sm backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>Pickup Vehicle & Driver Service</span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] drop-shadow-sm">
-            Reliable <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">Transport Services</span> in Tamil Nadu
-          </h1>
-
-          {/* Supporting Text */}
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-            {BUSINESS_CONFIG.heroSupportingText}
-          </p>
-
-          {/* Feature Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl">
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-md shadow-sm">
-              <Truck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-xs font-semibold text-slate-200">Pickup Vehicle</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-md shadow-sm">
-              <UserCheck className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="text-xs font-semibold text-slate-200">Driver Included</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-md shadow-sm">
-              <Sprout className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-xs font-semibold text-slate-200">Agri Produce</span>
-            </div>
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 backdrop-blur-md shadow-sm">
-              <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="text-xs font-semibold text-slate-200">Farm to Mandi</span>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 sm:max-w-md">
-            <a
-              href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-              aria-label={`Call ${BUSINESS_CONFIG.name} at ${BUSINESS_CONFIG.phoneDisplay}`}
-              className="py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-extrabold text-base shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Kinetic Typography & CTAs */}
+          <div className="lg:col-span-6 space-y-6">
+            {/* Live Operational Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
             >
-              <PhoneCall className="w-5 h-5 shrink-0" />
-              <span>Call Us</span>
-            </a>
-            
-            <a
-              href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent('Hello ' + BUSINESS_CONFIG.name + ', I need a transport quote for agricultural goods.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Send WhatsApp message to ${BUSINESS_CONFIG.name}`}
-              className="py-3.5 px-6 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-extrabold text-base backdrop-blur-md shadow-md transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-slate-700"
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+              </span>
+              <span className="text-xs sm:text-sm font-semibold tracking-wide text-emerald-300">
+                Tirupattur • All-TN Coverage
+              </span>
+              <span className="text-xs text-slate-400 border-l border-white/15 pl-2.5">
+                24/7 Dispatch
+              </span>
+            </motion.div>
+
+            {/* Bold Kinetic Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.08]"
             >
-              <MessageCircle className="w-5 h-5 shrink-0 text-emerald-400" />
-              <span>WhatsApp Us</span>
-            </a>
+              15+ Years Moving{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-amber-300">
+                Tamil Nadu’s Harvest
+              </span>{' '}
+              — Safely &amp; On Time
+            </motion.h1>
+
+            {/* Supporting Copy */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl"
+            >
+              Dedicated agricultural goods, fresh produce, and commercial fleet
+              dispatch from <strong className="text-white">Tirupattur</strong> to
+              Chennai, Bengaluru, Coimbatore, Salem, and Madurai. Built for
+              farmers, mandi traders, and wholesale businesses.
+            </motion.p>
+
+            {/* Dual CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2"
+            >
+              <button
+                type="button"
+                onClick={() => onOpenBooking()}
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-bold text-base shadow-[0_0_35px_-8px_rgba(16,185,129,0.65)] transition-all cursor-pointer"
+              >
+                Book a Vehicle
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              <a
+                href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base backdrop-blur-md transition-all"
+              >
+                <Phone className="w-5 h-5 text-amber-400" />
+                Call {BUSINESS_CONFIG.phoneDisplay}
+              </a>
+            </motion.div>
+
+            {/* Trust Micro-Badges */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="flex flex-wrap items-center gap-5 pt-3 text-xs sm:text-sm text-slate-400"
+            >
+              <div className="flex items-center gap-2">
+                <Sprout className="w-4 h-4 text-emerald-400" />
+                <span>Fresh Produce Tarpaulin Care</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <span>Verified Local Drivers</span>
+              </div>
+            </motion.div>
           </div>
 
+          {/* Right Column: Live 3D Route Network Canvas */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.15 }}
+            className="lg:col-span-6"
+          >
+            <Suspense
+              fallback={
+                <div className="w-full h-[380px] sm:h-[440px] lg:h-[520px] rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center">
+                  <div className="text-center space-y-2">
+                    <div className="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto" />
+                    <p className="text-xs text-slate-400">Loading 3D Route Hub...</p>
+                  </div>
+                </div>
+              }
+            >
+              <LogisticsGlobe
+                selectedRoute={selectedRoute}
+                onSelectRoute={setSelectedRoute}
+              />
+            </Suspense>
+
+            {/* Interactive Corridor Quick-Select Pills */}
+            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              {CORRIDOR_ROUTES.map((route) => {
+                const active = selectedRoute?.id === route.id;
+                return (
+                  <button
+                    key={route.id}
+                    type="button"
+                    onClick={() => setSelectedRoute(route)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                      active
+                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
+                        : 'bg-white/5 border-white/10 text-slate-400 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
+                    {route.name.split(' ')[0]}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 };
