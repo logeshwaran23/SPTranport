@@ -99,12 +99,19 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onBookClick }) => {
         </a>
 
         {/* Center: Links */}
-        <div className="hidden sm:flex items-center gap-7 lg:gap-10 text-xs sm:text-sm font-medium tracking-wide">
+        <div className="hidden sm:flex items-center gap-6 lg:gap-9 text-xs sm:text-sm font-medium tracking-wide">
           <a
             href="#process"
             className="hover:opacity-70 transition-opacity"
           >
             Our process
+          </a>
+          <a
+            href="#cow-transport"
+            className="inline-flex items-center gap-1.5 hover:opacity-70 transition-opacity"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F2A922]" />
+            Cow transport
           </a>
           <a
             href="#fleet"

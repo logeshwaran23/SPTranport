@@ -11,10 +11,14 @@ import { BUSINESS_CONFIG } from '../data/business';
 
 interface BookingFooterSectionProps {
   selectedVehicle?: string;
+  selectedCargoType?: string;
+  selectedDrop?: string;
 }
 
 export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
   selectedVehicle,
+  selectedCargoType,
+  selectedDrop,
 }) => {
   const [pickup, setPickup] = useState('Tirupattur');
   const [drop, setDrop] = useState('Chennai (Koyambedu)');
@@ -27,6 +31,18 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
       setVehicleSize(selectedVehicle);
     }
   }, [selectedVehicle]);
+
+  useEffect(() => {
+    if (selectedCargoType) {
+      setCargoType(selectedCargoType);
+    }
+  }, [selectedCargoType]);
+
+  useEffect(() => {
+    if (selectedDrop) {
+      setDrop(selectedDrop);
+    }
+  }, [selectedDrop]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,7 +103,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                 className="inline-flex items-center gap-2.5 font-semibold text-[#0D3B2E] hover:text-[#0D3B2E]/75 transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#F2A922] shrink-0" />
-                <span>{BUSINESS_CONFIG.phoneDisplay} (24/7 Dispatch)</span>
+                <span>9629701566 ({BUSINESS_CONFIG.phoneDisplay} • 24/7 Dispatch)</span>
               </a>
             </div>
           </motion.div>
@@ -209,7 +225,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
         {/* Minimal Copyright Row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-xs text-[#0D3B2E]/65">
           <p>
-            © {new Date().getFullYear()} SPL Transports • www.spltransports.in
+            © {new Date().getFullYear()} SPL Transports • splTransports.in • +91 96297 01566
           </p>
           <p>15+ Years Moving Tamil Nadu’s Harvest</p>
         </div>

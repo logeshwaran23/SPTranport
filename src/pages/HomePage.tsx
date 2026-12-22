@@ -2,20 +2,27 @@ import React, { useEffect, useState } from 'react';
 import { Navbar, type NavTheme } from '../components/Navbar';
 import { IntroReelSection } from '../sections/IntroReelSection';
 import { ProcessMotionSection } from '../sections/ProcessMotionSection';
+import { CowTransportSection } from '../sections/CowTransportSection';
 import { FleetStorySection } from '../sections/FleetStorySection';
 import { BookingFooterSection } from '../sections/BookingFooterSection';
+import { CARGO_TYPES, VEHICLE_SIZES } from '../data/transportData';
 
 export const HomePage: React.FC = () => {
   const [navTheme, setNavTheme] = useState<NavTheme>('on-cream');
   const [selectedVehicle, setSelectedVehicle] = useState<string | undefined>(
     undefined
   );
+  const [selectedCargoType, setSelectedCargoType] = useState<string | undefined>(
+    undefined
+  );
+  const [selectedDrop, setSelectedDrop] = useState<string | undefined>(undefined);
 
   // Flip navbar theme based on which background section sits under the top bar
   useEffect(() => {
     const sections: Array<{ id: string; theme: NavTheme }> = [
       { id: 'intro', theme: 'on-cream' },
       { id: 'process', theme: 'on-green' },
+      { id: 'cow-transport', theme: 'on-green' },
       { id: 'fleet', theme: 'on-green' },
       { id: 'contact', theme: 'on-cream' },
     ];
@@ -38,10 +45,15 @@ export const HomePage: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToBooking = (vehiclePreset?: string) => {
-    if (vehiclePreset) {
-      setSelectedVehicle(vehiclePreset);
-    }
+  const scrollToBooking = (
+    vehiclePreset?: string,
+    cargoPreset?: string,
+    dropPreset?: string
+  ) => {
+    if (vehiclePreset) setSelectedVehicle(vehiclePreset);
+    if (cargoPreset) setSelectedCargoType(cargoPreset);
+    if (dropPreset) setSelectedDrop(dropPreset);
+
     const el = document.getElementById('contact');
     el?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -53,10 +65,19 @@ export const HomePage: React.FC = () => {
       <main>
         <IntroReelSection />
         <ProcessMotionSection />
-        <FleetStorySection onSelectVehicle={scrollToBooking} />
+        <CowTransportSection
+          onBookCowTransport={(dropLocation) =>
+            scrollToBooking(VEHICLE_SIZES[0], CARGO_TYPES[1], dropLocation)
+          }
+        />
+        <FleetStorySection onSelectVehicle={(v) => scrollToBooking(v)} />
       </main>
 
-      <BookingFooterSection selectedVehicle={selectedVehicle} />
+      <BookingFooterSection
+        selectedVehicle={selectedVehicle}
+        selectedCargoType={selectedCargoType}
+        selectedDrop={selectedDrop}
+      />
     </div>
   );
 };

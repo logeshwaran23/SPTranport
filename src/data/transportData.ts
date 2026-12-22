@@ -253,15 +253,20 @@ export const DROP_LOCATIONS = [
   'Bengaluru',
   'Coimbatore',
   'Salem',
+  'Salem Cattle Market',
+  'Krishnagiri',
+  'Krishnagiri Cattle Shandy',
   'Madurai',
   'Vellore',
   'Erode',
   'Trichy',
   'Hosur',
+  'Local Village / Farm-to-Farm',
 ];
 
 export const CARGO_TYPES = [
   'Fresh Produce (Vegetables / Fruits / Flowers)',
+  'Cow & Livestock Transport (Farm / Cattle Market)',
   'Agri Goods (Grains / Coconut / Turmeric / Feed)',
   'Commercial & Wholesale Goods',
 ] as const;

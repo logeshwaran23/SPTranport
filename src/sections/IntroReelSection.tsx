@@ -122,10 +122,15 @@ export const IntroReelSection: React.FC<IntroReelSectionProps> = ({ onUnlock }) 
           <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
         </motion.a>
 
-        {/* Bottom Right: Location Pin & Phone */}
+        {/* Bottom Right: Location Pin, Website & Phone */}
         <div className="flex items-center gap-2 font-body text-xs sm:text-sm font-medium text-[#0D3B2E]">
           <MapPin className="w-4 h-4 text-[#F2A922] shrink-0" />
-          <span>Tirupattur, Tamil Nadu • +91 96297 01566</span>
+          <span>
+            Tirupattur, TN • splTransports.in •{' '}
+            <a href="tel:+919629701566" className="underline decoration-[#F2A922] underline-offset-4 hover:opacity-80">
+              9629701566
+            </a>
+          </span>
         </div>
       </motion.div>
     </section>
