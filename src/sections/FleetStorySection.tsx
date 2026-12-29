@@ -27,25 +27,25 @@ const FLEET_ITEMS: FleetItem[] = [
   },
   {
     id: 'lcv',
-    capacity: '5.0 Tons',
+    capacity: '3.0 Tons',
     title: 'Eicher / LCV Express',
     routesTag: 'CHENNAI (KOYAMBEDU) • COIMBATORE • MADURAI',
     summary:
       'High-volume 14ft–17ft carrier engineered for wholesale produce traders, bagged grains, and overnight express corridors.',
     safety: 'Cross-ventilated side louvers & moisture shield',
     image: '/images/spl-transports-farm-market-delivery.png',
-    presetValue: 'Eicher / LCV (3.5 – 6 Tons)',
+    presetValue: 'Eicher / LCV (3.0 Tons)',
   },
   {
     id: 'heavy',
-    capacity: '14 Tons',
+    capacity: '4.0 Tons',
     title: 'Heavy Agri Carrier',
     routesTag: 'ALL TAMIL NADU • INTER-STATE CORRIDORS',
     summary:
-      'Long-haul 19ft–22ft multi-axle truck for rice mills, coconut merchants, agri-processors, and commercial freight.',
+      'Reliable 4-ton agri carrier for rice mills, coconut merchants, bagged grains, and commercial farm freight.',
     safety: 'Triple-lock weather canopy & dual-driver option',
     image: '/images/spl-transports-tractor-transport.png',
-    presetValue: 'Heavy Goods Carrier (9 – 16 Tons)',
+    presetValue: 'Heavy Agri Carrier (4.0 Tons)',
   },
 ];
 

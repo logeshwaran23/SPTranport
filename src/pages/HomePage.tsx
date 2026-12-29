@@ -3,6 +3,7 @@ import { Navbar, type NavTheme } from '../components/Navbar';
 import { IntroReelSection } from '../sections/IntroReelSection';
 import { ProcessMotionSection } from '../sections/ProcessMotionSection';
 import { CowTransportSection } from '../sections/CowTransportSection';
+import { GoatTransportSection } from '../sections/GoatTransportSection';
 import { FleetStorySection } from '../sections/FleetStorySection';
 import { BookingFooterSection } from '../sections/BookingFooterSection';
 import { CARGO_TYPES, VEHICLE_SIZES } from '../data/transportData';
@@ -23,6 +24,7 @@ export const HomePage: React.FC = () => {
       { id: 'intro', theme: 'on-cream' },
       { id: 'process', theme: 'on-green' },
       { id: 'cow-transport', theme: 'on-green' },
+      { id: 'goat-transport', theme: 'on-green' },
       { id: 'fleet', theme: 'on-green' },
       { id: 'contact', theme: 'on-cream' },
     ];
@@ -68,6 +70,11 @@ export const HomePage: React.FC = () => {
         <CowTransportSection
           onBookCowTransport={(dropLocation) =>
             scrollToBooking(VEHICLE_SIZES[0], CARGO_TYPES[1], dropLocation)
+          }
+        />
+        <GoatTransportSection
+          onBookGoatTransport={(dropLocation) =>
+            scrollToBooking(VEHICLE_SIZES[0], CARGO_TYPES[2], dropLocation)
           }
         />
         <FleetStorySection onSelectVehicle={(v) => scrollToBooking(v)} />

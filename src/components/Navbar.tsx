@@ -114,6 +114,13 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onBookClick }) => {
             Cow transport
           </a>
           <a
+            href="#goat-transport"
+            className="inline-flex items-center gap-1.5 hover:opacity-70 transition-opacity"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F2A922]" />
+            Goat transport
+          </a>
+          <a
             href="#fleet"
             className="hover:opacity-70 transition-opacity"
           >

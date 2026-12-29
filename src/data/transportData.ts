@@ -169,7 +169,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     id: 'eicher-lcv',
     category: 'Eicher / LCV Carriers',
     name: 'Eicher Pro 14ft – 17ft LCV',
-    payload: '3.5 – 6.0 Tons',
+    payload: '3.0 Tons',
     dimensions: '14 ft – 17 ft Closed / High-Side',
     produceSafety: [
       'Cross-ventilated side louvers for heat-sensitive crops',
@@ -186,7 +186,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     id: 'heavy-goods',
     category: 'Heavy Goods Carriers',
     name: '19ft – 22ft Multi-Axle Truck',
-    payload: '9.0 – 16.0 Tons',
+    payload: '4.0 Tons',
     dimensions: '19 ft – 22 ft Commercial Deck',
     produceSafety: [
       'Full-length triple-lock tarpaulin & rope tensioning',
@@ -267,13 +267,14 @@ export const DROP_LOCATIONS = [
 export const CARGO_TYPES = [
   'Fresh Produce (Vegetables / Fruits / Flowers)',
   'Cow & Livestock Transport (Farm / Cattle Market)',
+  'Goat & Sheep Transport (Farm / Shandy)',
   'Agri Goods (Grains / Coconut / Turmeric / Feed)',
   'Commercial & Wholesale Goods',
 ] as const;
 
 export const VEHICLE_SIZES = [
   'Mini-Truck / Pickup (1.2 – 2 Tons)',
-  'Eicher / LCV (3.5 – 6 Tons)',
-  'Heavy Goods Carrier (9 – 16 Tons)',
+  'Eicher / LCV (3.0 Tons)',
+  'Heavy Agri Carrier (4.0 Tons)',
 ] as const;
 
